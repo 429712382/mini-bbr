@@ -7,13 +7,13 @@
 通用环境（已安装 `curl`，强制 IPv4 拉取）：
 
 ```sh
-curl -4 -fsSL "[https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh](https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh)" -o /usr/local/bin/bbr && chmod +x /usr/local/bin/bbr && bbr
+curl -4 -fsSL "https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh(https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh)" -o /usr/local/bin/bbr && chmod +x /usr/local/bin/bbr && bbr
 ```
 
 精简 Alpine 环境（未安装 `curl`，使用内置 BusyBox `wget`）：
 
 ```sh
-wget -qO /usr/local/bin/bbr "[https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh](https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh)" && chmod +x /usr/local/bin/bbr && bbr
+wget -qO /usr/local/bin/bbr "https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh(https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh)" && chmod +x /usr/local/bin/bbr && bbr
 ```
 
 安装完成后，后续随时在终端输入 `bbr` 即可唤醒交互面板。
