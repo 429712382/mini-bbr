@@ -1,4 +1,4 @@
-# mini-bbr
+**# mini-bbr
 
 面向小内存 VPS 与受限容器环境的纯 POSIX `/bin/sh` 交互式调优面板，零额外依赖，原生兼容 **Alpine Linux (BusyBox / OpenRC)**、**Debian / Ubuntu (systemd)** 以及 **KVM / Incus / LXC**。
 
@@ -7,13 +7,13 @@
 通用环境（已安装 `curl`，强制 IPv4 拉取）：
 
 ```sh
-curl -4 -fsSL "[https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh](https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh)" -o /usr/local/bin/bbr && chmod +x /usr/local/bin/bbr && bbr
+curl -4 -fsSL "https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh" -o /usr/local/bin/bbr && chmod +x /usr/local/bin/bbr && bbr
 ```
 
 精简 Alpine 环境（未安装 `curl`，使用内置 BusyBox `wget`）：
 
 ```sh
-wget -qO /usr/local/bin/bbr "[https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh](https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh)" && chmod +x /usr/local/bin/bbr && bbr
+wget -qO /usr/local/bin/bbr "https://raw.githubusercontent.com/429712382/mini-bbr/main/bbr.sh" && chmod +x /usr/local/bin/bbr && bbr
 ```
 
 安装完成后，后续随时在终端输入 `bbr` 即可唤醒交互面板。
@@ -64,3 +64,4 @@ bbr check
 - **请勿使用 `curl ... | sh` 直接启动交互面板**：脚本会检测非交互终端并主动退出，防止管道读取 EOF 触发死循环，请使用上方下载命令保存后再运行。
 - **测延迟建议填写中转机 IP**：默认 `1.1.1.1` 在机房内常返回 1–5 ms 极低延迟，跨区转发场景填入真实中转机 IP 才能算出合理缓冲。
 - **受限容器 ZRAM 权限**：若 Incus / LXC 宿主机未透传 `/dev/zram0`，脚本会提示原因并安全跳过，此类环境保持 TCP 缓冲在 `2–4 MB` 即可防 OOM。
+**
